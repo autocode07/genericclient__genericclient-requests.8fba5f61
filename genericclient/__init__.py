@@ -62,8 +62,6 @@ class GenericClient(BaseGenericClient):
         return session
 
     def hydrate_data(self, response):
-        if not response.text:
-            return None
         try:
             return response.json()
         except ValueError:
