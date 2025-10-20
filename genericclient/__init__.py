@@ -64,12 +64,3 @@ class GenericClient(BaseGenericClient):
     def hydrate_data(self, response):
         if not response.text:
             return None
-        try:
-            return response.json()
-        except ValueError:
-            raise ValueError(
-                "Response from server is not valid JSON. Received {}: {}".format(
-                    response.status_code,
-                    response.text,
-                ),
-            )
