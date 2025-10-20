@@ -57,8 +57,6 @@ class GenericClient(BaseGenericClient):
         if self.auth is not None:
             session.auth = self.auth
         session.headers.update({'Content-Type': 'application/json'})
-        if self.adapter is not None:
-            session.mount(self.url, self.adapter())
         return session
 
     def hydrate_data(self, response):
