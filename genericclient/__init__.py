@@ -26,12 +26,12 @@ class Endpoint(BaseEndpoint):
 
         if response.status_code in (401, 403):
             if self.api.session.auth:
-                msg = "Failed request to `{}`. Cannot authenticate user `{}` on the API.".format(
-                    url, self.api.session.auth[0],
-                )
-            else:
                 msg = "Failed request to `{}`. User is not authenticated.".format(
                     url,
+                )
+            else:
+                msg = "Failed request to `{}`. Cannot authenticate user `{}` on the API.".format(
+                    url, self.api.session.auth[0],
                 )
 
             raise exceptions.NotAuthenticatedError(
